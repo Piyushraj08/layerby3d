@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LAYERBY 3D — Design. Print. Transform.</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <b>LAYERBY <span>3D</span></b>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#materials">Materials</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn" href="#contact">Get a Quote</a>
+</header>
+
+<section class="hero">
+    <div>
+        <p>● PRINTER ONLINE · LAYER <span id="layer">0</span> / 240</p>
+        <h1>IMAGINATION,<br>BUILT LAYER<br><span>BY LAYER.</span></h1>
+        <p>From digital concepts to precision-engineered physical products.</p>
+        <a class="btn" href="#contact">Start your print →</a>
+    </div>
+    <canvas id="scene"></canvas>
+</section>
+
+<section id="about"><h2>About</h2><p>Write about your studio here.</p></section>
+<section id="services"><h2>Services</h2><p>3D printing · Rapid prototyping · Custom 3D design</p></section>
+<section id="materials"><h2>Materials</h2><p>List the materials you actually offer.</p></section>
+
+<section id="contact">
+    <h2>Get a Quote</h2>
+    <form id="quoteForm">
+        <input name="name" placeholder="Your name" maxlength="100" required>
+        <input name="email" type="email" placeholder="Email" maxlength="150" required>
+        <textarea name="message" placeholder="What should we print?" maxlength="2000" required></textarea>
+        <button class="btn">Send request</button>
+        <p id="status"></p>
+    </form>
+</section>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
