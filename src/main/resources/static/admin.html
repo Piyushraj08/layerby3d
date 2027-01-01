@@ -1,16 +1,77 @@
 <!DOCTYPE html>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quote requests</title>
-<h1>Quote requests</h1>
-<div id="list"></div>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Customer orders | LAYERBY 3D</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        main { max-width:900px; margin:0 auto; padding:32px 20px; }
+        .bar { display:flex; gap:12px; margin:24px 0 12px; }
+        .bar input { flex:1; min-width:0; }
+        #status { color:#bbb; margin-bottom:8px; }
+        article { border-top:1px solid #333; padding:20px 0; overflow-wrap:anywhere; }
+        article h2 { font-size:18px; }
+        .meta { color:#999; font-size:14px; margin:4px 0 12px; }
+        article a { color:var(--cyan); }
+        .msg { white-space:pre-wrap; line-height:1.6; }
+    </style>
+</head>
+<body>
+<main>
+    <h1 style="font-size:36px">Customer orders</h1>
+    <div class="bar">
+        <input id="search" type="search" placeholder="Search name, email or message" aria-label="Search orders">
+        <button class="btn" id="refresh">Refresh</button>
+    </div>
+    <p id="status" role="status"></p>
+    <div id="list"></div>
+</main>
 <script>
-    fetch('/api/admin/quotes').then(r => r.json()).then(quotes => {
-      for (const q of quotes) {
-        const p = document.createElement('p');
-        p.style.whiteSpace = 'pre-wrap';
-        p.textContent = `#${q.id} ${q.name} (${q.email})\n${q.message}`;
-        document.getElementById('list').append(p);
+    const list = document.getElementById('list'), status = document.getElementById('status'),
+          search = document.getElementById('search');
+    let orders = [];
+
+    function add(parent, tag, text, cls) {
+      const el = document.createElement(tag);
+      el.textContent = text;
+      if (cls) el.className = cls;
+      parent.append(el);
+      return el;
+    }
+
+    function render() {
+      const term = search.value.trim().toLowerCase();
+      const shown = orders.filter(o => `${o.name} ${o.email} ${o.message}`.toLowerCase().includes(term));
+      list.replaceChildren();
+      status.textContent = !orders.length ? 'No orders yet.'
+        : `${shown.length} of ${orders.length} orders`;
+      for (const o of shown) {
+        const card = add(list, 'article', '');
+        add(card, 'h2', `#${o.id} ${o.name}`);
+        const meta = add(card, 'p', o.createdAt ? new Date(o.createdAt).toLocaleString() + ', ' : '', 'meta');
+        add(meta, 'a', o.email).href =
+          `mailto:${encodeURIComponent(o.email)}?subject=${encodeURIComponent('Your LAYERBY 3D quote #' + o.id)}`;
+        add(card, 'p', o.message, 'msg');
       }
-    });
+    }
+
+    async function load() {
+      status.textContent = 'Loading orders…';
+      try {
+        const res = await fetch('/api/admin/quotes');
+        if (!res.ok) throw new Error();
+        orders = await res.json();
+        render();
+      } catch {
+        status.textContent = 'Could not load orders. Reload the page and sign in again.';
+      }
+    }
+
+    search.addEventListener('input', render);
+    document.getElementById('refresh').addEventListener('click', load);
+    load();
 </script>
+</body>
+</html>
