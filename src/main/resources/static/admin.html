@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote requests</title>
+<h1>Quote requests</h1>
+<div id="list"></div>
+<script>
+    fetch('/api/admin/quotes').then(r => r.json()).then(quotes => {
+      for (const q of quotes) {
+        const p = document.createElement('p');
+        p.style.whiteSpace = 'pre-wrap';
+        p.textContent = `#${q.id} ${q.name} (${q.email})\n${q.message}`;
+        document.getElementById('list').append(p);
+      }
+    });
+</script>
