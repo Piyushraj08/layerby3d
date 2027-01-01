@@ -9,11 +9,17 @@ import org.springframework.web.bind.annotation.*;
 public class QuoteController {
     private final QuoteRepository repo;
 
-    public QuoteController(QuoteRepository repo) { this.repo = repo; }
+    private final QuoteMailer mailer;
+
+    public QuoteController(QuoteRepository repo, QuoteMailer mailer) {
+        this.repo = repo;
+        this.mailer = mailer;
+    }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public void create(@Valid @RequestBody Quote quote) {
         repo.save(quote);
+        mailer.send(quote);
     }
 }
