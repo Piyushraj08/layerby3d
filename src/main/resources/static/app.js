@@ -53,7 +53,6 @@ scene.add(light, new THREE.AmbientLight(0x406070, 2));
 renderer.setAnimationLoop(time => {
   const progress = (time / 8000) % 1;
   clip.constant = -1.8 + progress * 3.6;
-  document.getElementById('layer').textContent = Math.floor(progress * 240);
   vase.rotation.y = time / 3000;
   renderer.render(scene, camera);
 });
