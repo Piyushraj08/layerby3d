@@ -35,7 +35,6 @@ const shapes = Array.from({ length: 12 }, (_, i) => {
 const mouse = new THREE.Vector2(99, 99);
 let pulse = 0, spin = 0, lastScroll = scrollY;
 addEventListener('pointermove', e => mouse.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2));
-addEventListener('pointerdown', () => pulse = 1);
 addEventListener('scroll', () => { spin += Math.abs(scrollY - lastScroll) * .002; lastScroll = scrollY; }, { passive: true });
 
 function resize() {
