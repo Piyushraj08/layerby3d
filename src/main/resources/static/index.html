@@ -3,107 +3,149 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>LAYERBY 3D | Design. Print. Transform.</title>
-    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Hanken+Grotesk:wght@400;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <title>LAYERBY 3D | Design. Print. Deliver.</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Hanken+Grotesk:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-    <b class="logo">LAYERBY <span>3D</span></b>
-    <button id="menu" aria-label="Menu">☰</button>
-    <nav><a href="#about">About</a><a href="#services">Services</a><a href="#materials">Materials</a><a href="#custom">Customise</a><a href="#shop">Shop</a><a href="#contact">Contact</a></nav>
-    <a class="btn" href="#contact">Get a quote</a>
-</header>
-
-<section class="hero">
-    <canvas id="scene"></canvas>
+<nav>
+    <a class="logo" href="#home">LAYERBY <span>3D</span></a>
+    <div class="links"><a href="#home">About</a><a href="#services">Services</a><a href="#materials">Materials</a><a href="#design">Customise</a><a href="#products">Shop</a><a href="#contact">Contact</a></div>
+    <button type="button" popovertarget="side">Features</button>
+    <a class="solid" href="#contact">Get a quote</a>
+</nav>
+<aside id="side" popover>
+    <button type="button" popovertarget="side" popovertargetaction="hide">Close</button>
+    <a href="#services">Services</a><a href="#products">Ready products</a><a href="#design">3D design and STL preview</a>
+    <a href="#products">Our samples</a><a href="#contact">Cart (<span id="count">0</span>)</a><a href="#contact">Get a quote</a>
+</aside>
+<section id="home">
     <div>
         <h1>Imagination,<br>built layer<br><span>by layer.</span></h1>
         <p>From digital concepts to precision-engineered physical products. Experience the future of 3D printing.</p>
-        <a class="btn" href="#contact">Start your print →</a>
-        <a class="btn ghost" href="#shop">Explore our work</a>
+        <a class="solid" href="#contact">Start your print →</a> <a class="ghost" href="#products">Explore our work</a>
     </div>
+    <canvas id="printer" aria-label="3D printer building a vase layer by layer"></canvas>
 </section>
-
-<section id="about">
-    <h2>We turn digital intent into <span>physical precision.</span></h2>
-    <p>LAYERBY 3D is a design-and-print studio for makers, founders, engineers and architects. Our vision is simple: make advanced manufacturing feel personal. Every object is built one deliberate layer at a time.</p>
-    <div class="card"><h3>Innovation</h3><p>We pair modern FDM and resin printers with careful design-for-print thinking, so ideas move from sketch to object without friction.</p></div>
-</section>
-
-<section id="services">
-    <h2>Six ways we build your next object.</h2>
-    <div class="grid">
-        <div class="card"><h3>Custom 3D Printing</h3><p>One-off pieces, gifts, décor and functional parts printed to your file and spec.</p></div>
-        <div class="card"><h3>Rapid Prototyping</h3><p>Hold your idea fast and refine form, fit and function before tooling.</p></div>
-        <div class="card"><h3>Product Development</h3><p>From concept sketch to a test-ready product with design-for-print guidance.</p></div>
-        <div class="card"><h3>Industrial 3D Printing</h3><p>Functional parts, jigs and brackets for workshop use.</p></div>
-        <div class="card"><h3>Architectural Models</h3><p>Scale models that show your design clearly.</p></div>
-        <div class="card"><h3>Custom 3D Design</h3><p>No file yet? We model it from your sketch or idea.</p></div>
-    </div>
-</section>
-
 <section id="materials">
-    <h2>The right polymer for every purpose.</h2>
-    <div class="split"><div id="matList"></div><div class="card" id="matInfo"></div></div>
-</section>
-
-<section id="how">
-    <h2>Four steps. Zero guesswork.</h2>
-    <div class="grid">
-        <div class="card step"><p>Step 01</p><h3>Share your 3D file</h3><p>Preview your STL here, then send it to us on WhatsApp or email. No file? Send a sketch.</p></div>
-        <div class="card step"><p>Step 02</p><h3>Choose material & specs</h3><p>Pick material, layer height, infill, size and quantity.</p></div>
-        <div class="card step"><p>Step 03</p><h3>Get your quotation</h3><p>Our team reviews your request and confirms the price.</p></div>
-        <div class="card step"><p>Step 04</p><h3>We print & deliver</h3><p>Printed, inspected, finished and shipped across India.</p></div>
+    <h2 class="big">The right polymer for every purpose.</h2>
+    <div class="mat">
+        <div id="matList"></div>
+        <div id="matInfo" class="card" aria-live="polite"></div>
     </div>
 </section>
-
-<section id="custom">
-    <h2>Objects worth <span>turning over</span> in your hands.</h2>
-    <div id="library" class="chips"></div>
-    <div class="split"><div><canvas id="preview"></canvas><div class="chips"><button type="button" id="zoomIn">Zoom +</button><button type="button" id="zoomOut">Zoom −</button><button type="button" id="wire">Wireframe</button></div>
-        <p id="dims"></p><p>Drag to rotate.</p>
-        <label>Preview your own .STL file (max 25 MB)<input id="stl" type="file" accept=".stl"></label></div>
-        <form id="customForm">
-            <label>Product<select name="model"></select></label>
-            <label>Width (mm)<input name="width" type="number" min="1" max="1000" required></label><label>Height (mm)<input name="height" type="number" min="1" max="1000" required></label><label>Depth (mm)<input name="depth" type="number" min="1" max="1000" required></label>
-            <label>Material<select name="material"><option selected>PLA</option><option>PETG</option><option>ABS</option><option>TPU</option><option>Resin</option><option>Nylon</option></select></label>
-            <label>Layer height (precision)<select name="layer"><option>0.12 mm Fine</option><option selected>0.20 mm Standard</option><option>0.28 mm Draft</option></select></label>
-            <label>Infill: <output id="infillOut">25</output>%<input name="infill" type="range" min="10" max="100" step="5" value="25" oninput="infillOut.value = value"></label>
-            <label>Quantity<input name="quantity" type="number" min="1" max="1000" value="1" required></label>
-            <button class="btn">Add to my quote</button>
-        </form></div>
+<section id="services">
+    <h2 class="big">Services</h2>
+    <div class="services">
+        <a class="service" href="#design">
+            <span class="no">S–01</span><span class="arrow" aria-hidden="true">↗</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 13h10v8H7z"/></svg>
+            <h3>Custom 3D Printing</h3><p>One-off pieces, gifts, décor and functional parts printed to your file and specification.</p>
+        </a>
+        <a class="service" href="#design">
+            <span class="no">S–02</span><span class="arrow" aria-hidden="true">↗</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+            <h3>Rapid Prototyping</h3><p>Hold your idea quickly and test form, fit and function before you commit to tooling.</p>
+        </a>
+        <a class="service" href="#design">
+            <span class="no">S–03</span><span class="arrow" aria-hidden="true">↗</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V18h8v-3.3A7 7 0 0 0 12 2z"/></svg>
+            <h3>Product Development</h3><p>From concept sketch to a test-ready product, with design-for-print guidance at each step.</p>
+        </a>
+        <a class="service" href="#design">
+            <span class="no">S–04</span><span class="arrow" aria-hidden="true">↗</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V4h4v8l7-4v4l7-4v13zM8 17h1M13 17h1M17 17h1"/></svg>
+            <h3>Industrial 3D Printing</h3><p>Jigs, fixtures, brackets and enclosures in engineering plastics for the workshop.</p>
+        </a>
+        <a class="service" href="#design">
+            <span class="no">S–05</span><span class="arrow" aria-hidden="true">↗</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22V2h12v20M2 22h20M6 12H3v10M18 9h3v13M10 7h4M10 11h4M10 15h4"/></svg>
+            <h3>Architectural Models</h3><p>Detailed scale models that let clients see a building before it exists.</p>
+        </a>
+        <a class="service" href="#design">
+            <span class="no">S–06</span><span class="arrow" aria-hidden="true">↗</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7zM18 13l-2-8L2 2l3 14 8 2zM2 2l8 8"/></svg>
+            <h3>Custom 3D Design</h3><p>No file? We can model it from a photo, a drawing or a rough idea.</p>
+        </a>
+    </div>
 </section>
-
-<section id="shop">
-    <h2>Ready-to-print collection.</h2>
-    <div id="filters"></div>
-    <div class="grid" id="products"></div>
+<section id="products">
+    <h2 class="big">Ready-to-print collection.</h2>
+    <div class="tabs"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="home" aria-pressed="false">Home decor</button><button type="button" data-filter="gift" aria-pressed="false">Keychains &amp; gifts</button><button type="button" data-filter="desk" aria-pressed="false">Desk &amp; organizers</button><button type="button" data-filter="industry" aria-pressed="false">Industrial &amp; prototypes</button></div>
+    <div class="grid">
+        <article class="product" data-cat="home">
+            <div class="photo" style="--img:url(images/vase.jpg)"><b>Bestseller</b></div>
+            <small>Home decor · PLA</small><h3>Ribbed Planter Vase</h3><p>18 cm tall × 11 cm wide, 0.16 mm layer</p>
+            <div class="price"><strong>₹799</strong> <s>₹1,099</s><button type="button" data-item="Ribbed Planter Vase (₹799)" aria-label="Add Ribbed Planter Vase to cart">+</button></div>
+        </article>
+        <article class="product" data-cat="gift">
+            <div class="photo" style="--img:url(images/keychain.jpg)"><b>Custom made</b></div>
+            <small>Keychains & gifts · PLA</small><h3>Custom Name Keychain</h3><p>Dual-tone raised lettering, steel ring</p>
+            <div class="price"><strong>₹199</strong> <s>₹299</s><button type="button" data-item="Custom Name Keychain (₹199)" aria-label="Add Custom Name Keychain to cart">+</button></div>
+        </article>
+        <article class="product" data-cat="desk">
+            <div class="photo" style="--img:url(images/organizer.jpg)"><b>Ready to ship</b></div>
+            <small>Desk & organizers · PLA</small><h3>Modular Desk Organizer</h3><p>16 × 10 × 10 cm, multi-slot tray</p>
+            <div class="price"><strong>₹549</strong> <s>₹749</s><button type="button" data-item="Modular Desk Organizer (₹549)" aria-label="Add Modular Desk Organizer to cart">+</button></div>
+        </article>
+        <article class="product" data-cat="home">
+            <div class="photo" style="--img:url(images/lamp.jpg)"><b>Bestseller</b></div>
+            <small>Home decor · PLA</small><h3>Custom Lithophane Lamp</h3><p>20 cm tall, warm LED base included</p>
+            <div class="price"><strong>₹1,499</strong> <s>₹1,999</s><button type="button" data-item="Custom Lithophane Lamp (₹1,499)" aria-label="Add Custom Lithophane Lamp to cart">+</button></div>
+        </article>
+    </div>
+    <p id="empty" hidden>Send us a quote request for industrial parts and prototypes.</p>
 </section>
-
+<section id="design">
+    <h2 class="big">Objects worth <span>turning over</span> in your hands.</h2>
+    <div id="tabs" class="tabs"></div>
+    <div class="studio">
+        <div>
+            <canvas id="viewer" aria-label="3D model preview, drag to rotate"></canvas>
+            <div class="tools">
+                <button type="button" id="in">Zoom +</button><button type="button" id="out">Zoom −</button>
+                <button type="button" id="wire">Wireframe</button><button type="button" id="spin">Pause rotation</button>
+            </div>
+        </div>
+        <div class="fields">
+            <label>Product<select id="model"></select></label>
+            <label>Width (mm)<input id="width" type="number" min="10" max="300" value="80"></label>
+            <label>Height (mm)<input id="height" type="number" min="10" max="300" value="140"></label>
+            <label>Depth (mm)<input id="depth" type="number" min="10" max="300" value="80"></label>
+            <label>Material<select id="material"><option>PLA</option><option>PETG</option><option>ABS</option><option>TPU</option><option>Resin</option><option>Nylon</option><option>ASA</option><option>Polycarbonate</option><option>Carbon fibre PLA</option></select></label>
+            <label>Colour<input id="colour" type="color" value="#d5dbe0"></label>
+            <label>Name to add<input id="label" maxlength="30"></label>
+            <label class="drop" id="drop">Choose a file or drop it here (STL or OBJ, up to 5 MB)<input id="file" type="file" accept=".stl,.obj"></label>
+            <p id="fileNote" role="status"></p>
+            <button type="button" id="add" class="solid">Add to cart</button>
+        </div>
+    </div>
+</section>
 <section id="contact">
-    <h2>Get a quote</h2>
-    <div class="split">
-        <div class="card">
-            <h3>Talk to the studio directly.</h3>
-            <p><a href="https://wa.me/918130881624">+91 81308 81624</a></p>
-            <p><a href="mailto:rajputg209@gmail.com">rajputg209@gmail.com</a></p>
-            <p><a href="https://instagram.com/layerbylayer3d_printing">@layerbylayer3d_printing</a></p>
+    <div class="contact">
+        <div>
+            <h2 class="big">Let’s print your <span>idea.</span></h2>
+            <p>Tell us what you need. We’ll call you to confirm colour, delivery and payment.</p>
+            <a class="link" href="mailto:rajputg209@gmail.com"><small>Email</small>rajputg209@gmail.com</a>
+            <a class="link" href="https://instagram.com/layerbylayer3d_printing"><small>Instagram</small>@layerbylayer3d_printing</a>
         </div>
         <form id="quoteForm">
-            <input name="name" placeholder="Full name" maxlength="100" required>
-            <input name="phone" type="tel" placeholder="Mobile / WhatsApp" maxlength="20" required>
-            <input name="email" type="email" placeholder="Email" maxlength="150" required>
-            <select name="service" aria-label="Service"><option>Custom 3D Printing</option><option>Rapid Prototyping</option><option>Product Development</option><option>Industrial 3D Printing</option><option>Architectural Models</option><option>Custom 3D Design</option><option>Shop order</option></select>
-            <textarea name="message" rows="5" placeholder="Dimensions, colours, deadline, finishing…" maxlength="2000" required></textarea>
-            <button class="btn">Send request</button>
-            <p id="status" role="status"></p>
+            <label>Full name<input name="name" maxlength="100" required></label>
+            <label>Mobile / WhatsApp<input name="phone" type="tel" maxlength="20" required></label>
+            <label class="wide">Email<input name="email" type="email" maxlength="150" required></label>
+            <label class="wide">Service<select name="service" aria-label="Service"><option>Custom 3D Printing</option><option>Rapid Prototyping</option><option>Product Development</option><option>Industrial 3D Printing</option><option>Architectural Models</option><option>Custom 3D Design</option><option>Bulk Orders</option></select></label>
+            <label class="wide">Project details<textarea name="message" rows="5" placeholder="Dimensions, colours, deadline, finishing…" maxlength="2000"></textarea></label>
+            <button class="btn wide">Send request</button>
+            <p id="status" class="wide" role="status"></p>
         </form>
     </div>
 </section>
 <footer><a href="admin.html">Owner login</a></footer>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module" src="app.js"></script>
 <script type="module" src="preview.js"></script>
+<script type="module" src="background.js"></script>
+<script type="module" src="printer.js"></script>
+<script type="module" src="shop.js"></script>
 </body>
 </html>
